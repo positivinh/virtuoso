@@ -38,6 +38,6 @@ class ErrorDispatchTest {
     fun directRequestToError_unauthenticated_reject() {
 
         mvc.perform(MockMvcRequestBuilders.get("/error"))
-            .andExpect(MockMvcResultMatchers.status().isForbidden)
+            .andExpect(MockMvcResultMatchers.status().isUnauthorized)
     }
 }

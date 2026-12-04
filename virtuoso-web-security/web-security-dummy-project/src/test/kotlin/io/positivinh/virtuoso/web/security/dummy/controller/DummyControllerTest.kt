@@ -20,7 +20,7 @@ class DummyControllerTest {
     fun autoconfiguredEndpointsAuthorizations() {
 
         mvc.perform(MockMvcRequestBuilders.get("/api/dummy"))
-            .andExpect(MockMvcResultMatchers.status().isForbidden)
+            .andExpect(MockMvcResultMatchers.status().isUnauthorized)
 
         mvc.perform(MockMvcRequestBuilders.get("/api/dummy")
             .header(HttpHeaders.AUTHORIZATION, "Bearer token"))
@@ -30,17 +30,17 @@ class DummyControllerTest {
             .andExpect(MockMvcResultMatchers.status().isOk)
 
         mvc.perform(MockMvcRequestBuilders.post("/actuator/health"))
-            .andExpect(MockMvcResultMatchers.status().isForbidden)
+            .andExpect(MockMvcResultMatchers.status().isUnauthorized)
 
         mvc.perform(MockMvcRequestBuilders.get("/actuator/info"))
             .andExpect(MockMvcResultMatchers.status().isOk)
 
         // every endpoint is exposed in the dummy app, but only the probes are public
         mvc.perform(MockMvcRequestBuilders.get("/actuator/env"))
-            .andExpect(MockMvcResultMatchers.status().isForbidden)
+            .andExpect(MockMvcResultMatchers.status().isUnauthorized)
 
         mvc.perform(MockMvcRequestBuilders.get("/actuator"))
-            .andExpect(MockMvcResultMatchers.status().isForbidden)
+            .andExpect(MockMvcResultMatchers.status().isUnauthorized)
     }
 
     @Test

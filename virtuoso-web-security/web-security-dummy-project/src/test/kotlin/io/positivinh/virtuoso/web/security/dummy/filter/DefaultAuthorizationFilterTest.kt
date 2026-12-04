@@ -34,7 +34,7 @@ class DefaultAuthorizationFilterTest {
     fun autoconfiguredEndpointsAuthorizations() {
 
         mvc.perform(MockMvcRequestBuilders.get("/api/dummy"))
-            .andExpect(MockMvcResultMatchers.status().isForbidden)
+            .andExpect(MockMvcResultMatchers.status().isUnauthorized)
 
         mvc.perform(
             MockMvcRequestBuilders.get("/api/dummy")
@@ -46,7 +46,7 @@ class DefaultAuthorizationFilterTest {
             .andExpect(MockMvcResultMatchers.status().isOk)
 
         mvc.perform(MockMvcRequestBuilders.post("/actuator/health"))
-            .andExpect(MockMvcResultMatchers.status().isForbidden)
+            .andExpect(MockMvcResultMatchers.status().isUnauthorized)
     }
 
     @Test
@@ -83,7 +83,7 @@ class DefaultAuthorizationFilterTest {
             MockMvcRequestBuilders.get("/api/dummy")
                 .header("X-Dummy-Username", " ")
         )
-            .andExpect(MockMvcResultMatchers.status().isForbidden)
+            .andExpect(MockMvcResultMatchers.status().isUnauthorized)
     }
 
     @Test
