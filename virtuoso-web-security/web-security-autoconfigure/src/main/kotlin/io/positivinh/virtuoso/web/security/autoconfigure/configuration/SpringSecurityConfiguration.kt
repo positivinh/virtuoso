@@ -2,6 +2,7 @@ package io.positivinh.virtuoso.web.security.autoconfigure.configuration
 
 import com.crabshue.commons.kotlin.logging.getLogger
 import io.positivinh.virtuoso.web.security.autoconfigure.filter.VirtuosoHeaderAuthorizationFilter
+import jakarta.servlet.DispatcherType
 import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.beans.factory.annotation.Qualifier
 import org.springframework.boot.autoconfigure.condition.ConditionalOnWebApplication
@@ -14,6 +15,7 @@ import org.springframework.security.config.annotation.web.configuration.EnableWe
 import org.springframework.security.config.annotation.web.invoke
 import org.springframework.security.web.SecurityFilterChain
 import org.springframework.security.web.access.intercept.AuthorizationFilter
+import org.springframework.security.web.util.matcher.DispatcherTypeRequestMatcher
 import org.springframework.web.cors.CorsConfiguration
 import org.springframework.web.cors.CorsConfigurationSource
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource
@@ -54,6 +56,11 @@ class SpringSecurityConfiguration {
             // endpoint authorizations
             // first matching rule wins: deny rules come first so a broader permit-all cannot override them
             authorizeHttpRequests {
+
+                // the container's forward to /error renders a request that was already authorized (or rejected):
+                // denying it would turn every error status, e.g. a 400, into a 403. A direct call to /error is a
+                // REQUEST dispatch and stays authenticated.
+                authorize(DispatcherTypeRequestMatcher(DispatcherType.ERROR), permitAll)
 
                 endpointAuthorizationConfigurationProperties.denyAll.forEach {
                     it.method?.let { method -> authorize(HttpMethod.valueOf(method), it.pattern, denyAll) }

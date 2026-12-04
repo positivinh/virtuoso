@@ -20,6 +20,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Actuator endpoint exposure restricted.
 - Reusable CI workflows; versions come from the BOM.
 
+### Fixed
+
+- Error responses keep their status: the forward to `/error` is no longer denied to unauthenticated callers, which
+  turned every error, e.g. a `400` for an unreadable request body, into an empty `403`. A direct request to `/error`
+  still requires authentication.
+
 ### Removed
 
 - `web-security-dummy-project` is no longer published: it is a sample app for the integration tests.
