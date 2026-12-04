@@ -18,7 +18,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
-- **Breaking:** Spring Boot 4.1 (`spring-boot-starter-parent` 4.1.1) and Spring Cloud 2025.1.
+- **Breaking:** Spring Boot 4.2 (`spring-boot-starter-parent` 4.2.0) and Spring Cloud 2025.1. The OpenTelemetry Logback
+  appender follows Boot's OpenTelemetry 1.68 (2.34.0-alpha).
 - Kotlin 2.4, Dokka 2.2, Testcontainers 2, Mockito 5.24, springdoc 3.1, JaCoCo 0.8.15 and other plugin and dependency
   upgrades.
 - All versions are BOM properties; sibling modules use `${project.version}`.

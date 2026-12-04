@@ -24,7 +24,7 @@
         <kotlin.version>2.4.21</kotlin.version>
         <!-- dependencies version -->
         <!-- keep in step with the spring-boot-starter-parent version in the root pom.xml -->
-        <spring-boot.version>4.1.2</spring-boot.version>
+        <spring-boot.version>4.2.0</spring-boot.version>
         <spring-cloud.version>2025.1.4</spring-cloud.version>
         <crabshue-commons.version>2.1.0</crabshue-commons.version>
         <java-jwt.version>4.6.2</java-jwt.version>
@@ -43,8 +43,8 @@
         <commons-collections4.version>4.6.0</commons-collections4.version>
         <jackson-databind-nullable.version>0.2.13</jackson-databind-nullable.version>
         <!-- alpha-only artifact; each release is built on one OpenTelemetry version: keep it on the release built on
-             Spring Boot's opentelemetry.version (1.62.0 for 2.28.x), not the latest -->
-        <opentelemetry-logback-appender.version>2.28.1-alpha</opentelemetry-logback-appender.version>
+             Spring Boot's opentelemetry.version (1.68.0 for 2.34.x), not the latest -->
+        <opentelemetry-logback-appender.version>2.34.0-alpha</opentelemetry-logback-appender.version>
         <!-- plugins version (surefire, failsafe and git-commit-id override Spring Boot's properties) -->
         <maven-surefire-plugin.version>3.6.1</maven-surefire-plugin.version>
         <maven-failsafe-plugin.version>3.6.1</maven-failsafe-plugin.version>
