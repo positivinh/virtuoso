@@ -13,6 +13,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
+- Built on Spring Boot 4.2.
 - `authorization-core`: `Requester`, `RequesterProvider` and `PermissionPolicy`.
 - `authorization-core`: `OwnerOrAdminPermissionPolicy`, a base policy for "administrators may do anything, the owner
   may perform a set of operations", and `VirtuosoAuthorities` (`ROLE_USER`, `ROLE_ADMIN`, `ROLE_SYSTEM`,

@@ -13,6 +13,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
+- Built on Spring Boot 4.2.
 - `observability-starter`: OpenTelemetry tracing and OTLP metrics, MongoDB command spans without the command text, and
   a filter that keeps health checks out of traces.
 - Logs shipped over OTLP through the OpenTelemetry Logback appender.
