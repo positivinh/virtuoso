@@ -13,6 +13,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
+- Built on Spring Boot 4.2.
 - `web-mvc-starter`: RFC 7807 `ProblemDetail` error responses built by `ProblemDetailFactory` (allow-listed context
   keys, `errors` without rejected values, `WARN` for 4xx), and a fallback advice mapping any `ApplicationException` to
   `400`.
