@@ -16,6 +16,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **Breaking:** Spring Boot 4.2 and Spring Security 7.
 - **Breaking:** permission evaluation is delegated to `virtuoso-authorization`, which `web-security-starter` now
   includes.
+- **Breaking:** a request without an identity is answered with `401` instead of `403`; an authenticated caller
+  without the permission still gets `403`. Clients and tests that expect `403` for anonymous calls must expect `401`.
 - Authorization filter precedence and registration: it runs only inside the Spring Security chain.
 - Actuator endpoint exposure restricted.
 - Reusable CI workflows; versions come from the BOM.
