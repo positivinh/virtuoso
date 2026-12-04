@@ -27,6 +27,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   generated models are annotated `@Nullable`, so Kotlin code (with `-Xjsr305=strict`) sees them as nullable types:
   handle `null` where a facade passes them on as non-null values.
 - `central-publishing-maven-plugin` 0.12.0.
+- The shared Maven build (`maven-build.yml`) runs `mvn -U`: a repo's CI always resolves the latest published Virtuoso
+  SNAPSHOTs instead of the copy in its restored Maven cache, which could be up to a day old.
 - Development follows GitHub flow.
 - The starter libraries (`virtuoso-domain-validation`, `-data-mongodb`, `-jwt`, `-authorization`, `-web-security`,
   `-web-mvc`, `-observability`) moved into this repository, with their history, as modules of the root POM. They are

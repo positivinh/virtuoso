@@ -36,12 +36,12 @@ jobs:
 
       - name: Build
         if: ${{ !inputs.deploy }}
-        run: mvn -B package
+        run: mvn -B -U package # -U: the restored ~/.m2 cache would otherwise keep a SNAPSHOT for up to a day
         env:
           GITHUB_TOKEN: ${{ github.token }}
 
       - name: Build and deploy to GitHub Packages
         if: ${{ inputs.deploy }}
-        run: mvn -B deploy -Pgithub -DskipITs
+        run: mvn -B -U deploy -Pgithub -DskipITs
         env:
           GITHUB_TOKEN: ${{ github.token }}
