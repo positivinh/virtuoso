@@ -2,7 +2,7 @@ name: software-factory-mongodb
 
 services:
   mongo:
-    image: mongo
+    image: mongo:9.0
     ports:
       - "27017:27017"
     environment:
