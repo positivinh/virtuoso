@@ -13,7 +13,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
-- **Breaking:** Spring Boot 4.1.
+- **Breaking:** Spring Boot 4.2.
 - **Breaking:** `AuditData` timestamps are `Instant` instead of `LocalDateTime`.
 - The application's `Validator` is taken through an `ObjectProvider`, so Boot's own validator auto-configuration no
   longer backs off.
