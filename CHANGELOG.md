@@ -22,6 +22,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   OpenTelemetry Logback appender follows Boot's OpenTelemetry 1.68 (2.34.0-alpha).
 - Kotlin 2.5, Dokka 2.3, Testcontainers 2, Mockito 5.25, springdoc 3.3, JaCoCo 0.8.15 and other plugin and dependency
   upgrades.
+- **Breaking:** MapStruct 1.7 (was 1.6). Mappers now call a Kotlin class's primary constructor, so a non-null
+  parameter the source lacks receives `null` instead of its Kotlin default: supply it with a `@Mapping`.
 - All versions are BOM properties; sibling modules use `${project.version}`.
 - **Breaking:** OpenAPI Generator 7.26 (`openapi.codegen.version`, was 7.9). Optional fields and request bodies of
   generated models are annotated `@Nullable`, so Kotlin code (with `-Xjsr305=strict`) sees them as nullable types:
